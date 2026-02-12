@@ -6,20 +6,22 @@ This architecture transitions the "Lens Forum" from a Reddit-style multi-group a
 
 We are retiring the term "Community" to align with Discourse/Forum standards.
 
-| Old Term          | New Term     | Lens Primitive                         |
-| :---------------- | :----------- | :------------------------------------- |
-| **Community**     | **Section**  | `Group` (Root Container)               |
-| **Sub-Community** | **Category** | `Feed` (Post stream within a Group)    |
-| **Thread**        | **Topic**    | `Post` (Article with Article Metadata) |
-| **Post/Reply**    | **Reply**    | `Post` (CommentOn Article)             |
+| Old Term          | New Term            | Lens Primitive                         |
+| :---------------- | :------------------ | :------------------------------------- |
+| Old Term          | New Term            | Lens Primitive                         |
+| :---------------- | :------------------ | :------------------------------------- |
+| **Community**     | **Category (Root)** | `Group` (Root Container)               |
+| **Sub-Community** | **Sub-Category**    | `Feed` (Post stream within a Group)    |
+| **Thread**        | **Topic**           | `Post` (Article with Article Metadata) |
+| **Post/Reply**    | **Reply**           | `Post` (CommentOn Article)             |
 
 ## 2. Structural Tiers
 
-### Tier 1: The "General Society" Section (Open)
+### Tier 1: The "General Society" Category (Open)
 
 - **Lens Group**: `SOCIETY_GENERAL_GROUP`
 - **Rule**: `TokenGatedGroupRule` (Requires 1 Lens Account NFT).
-- **Categories (Feeds)**:
+- **Sub-Categories (Feeds)**:
   - `Society Protocol Discussion`
   - `Beginners & Help`
   - `Web4 Concepts`
@@ -28,14 +30,14 @@ We are retiring the term "Community" to align with Discourse/Forum standards.
   - `Meta` (Forum Discussion)
   - `Other` (Off-topic, Politics, Economics)
 
-### Tier 2: The "Technical Section" (Researcher Gated)
+### Tier 2: The "Technical Category" (Researcher Gated)
 
 - **Lens Group**: `SOCIETY_RESEARCH_GROUP`
 - **Rule**: `TokenGatedGroupRule` (Requires Researcher ERC-1155 Token).
 - **Control Strategy**:
   - **Access Control**: Users without the token cannot join or post.
   - **Content Gating (Encryption)**: Discussions in this section are encrypted at rest. Only Research token holders can decrypt and read the full topics.
-- **Categories (Feeds)**:
+- **Sub-Categories (Feeds)**:
   - `General Architecture`
   - `State Machine`
   - `Account System`
@@ -49,17 +51,17 @@ We are retiring the term "Community" to align with Discourse/Forum standards.
 
 ## 3. Data Flow & Shadow Indexing (Supabase Refactor)
 
-The Supabase schema no longer needs to hunt for thousands of random user-created groups. It only cares about the **Two Core Sections** and their associated **Feeds**.
+The Supabase schema no longer needs to hunt for thousands of random user-created groups. It only cares about the **Two Core Categories** and their associated **Sub-Categories**.
 
-- **Supabase Table: `sections`**
+- **Supabase Table: `root_categories`**
   - `id` (UUID)
   - `name` ("General" or "Research")
   - `lens_group_address`
   - `is_encrypted` (Boolean)
 
-- **Supabase Table: `categories`**
+- **Supabase Table: `sub_categories`**
   - `id` (UUID)
-  - `section_id` (FK)
+  - `root_category_id` (FK)
   - `name` (e.g., "Cryptography")
   - `lens_feed_address`
 
