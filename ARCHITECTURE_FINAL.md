@@ -1,44 +1,81 @@
 # Society Protocol Forum: Final Architecture & Master Plan
 
-This document serves as the high-level technical blueprint for building the forum.
+This document serves as the high-level technical blueprint for building the forum, utilizing a hybrid model of Lens Primitives.
 
-## 1. Structural Blueprint
+---
 
-We have transitioned from a "Multi-Group" model to a **"Dual-Group Hierarchy"**.
+## 1. Structural Blueprint: The Three-Tier Model
 
-### Group A: The Public Commons (Open)
+We use a hybrid of **Unified Streams** for discovery and **Isolated Groups** for security and sovereignty.
 
-- **Maps to**: All categories like General Discussion, Partners, Functions, etc.
-- **Access**: Requires only a Lens Account to comment.
-- **UI**: White/Blue-grey "Open" theme.
+### Tier 1: The Public Commons (Unified Stream - Model B)
 
-### Group B: The Technical Vault (Gated & Encrypted)
+- **Target Sections**: General Discussion, Functions (Value System), Partner Communities, Others.
+- **Mapping**:
+  - **Primitive**: **One Single Lens Group** (OpenJoinPolicy).
+  - **Segmentation**: **Metadata Attributes** (`category`, `subcategory`).
+- **Advantage**: Provides a "Single space" for the project. Users can see all broad publications in one stream, or filter by category (Discourse style).
 
-- **Maps to**: Society Protocol Technical Section.
-- **Access**: Requires specific **ERC-1155 Research Token**.
-- **Security**: Content is encrypted.
-- **UI**: Dark "Protocol Indigo" theme with Padlocks.
+### Tier 2: The Technical Vault (Isolated & Gated - Model A)
+
+- **Target Section**: Society Protocol Technical Section.
+- **Mapping**:
+  - **Primitive**: **One Dedicated Lens Group** (TokenGatedJoinPolicy).
+  - **Security**: ERC-1155 gated access + Lit Protocol encryption.
+- **Advantage**: Hard protocol-level separation. Content is encrypted and physically distinct from the public stream.
+
+### Tier 3: The Local Embassies (Sovereign Groups - Model A)
+
+- **Target Section**: LOCAL.
+- **Mapping**:
+  - **Primitive**: **Multiple Lens Groups** (One per Language, e.g., Arabic, Spanish, Chinese).
+  - **Management**: Each group can have its own local moderators and rules.
+- **Advantage**: True sovereignty for local communities while appearing in the main forum UI as a "Local" directory.
+
+---
 
 ## 2. Technical Stack
 
-- **Frontend**: Next.js 14 (App Router), Tailwind CSS, shadcn/ui.
-- **Blockchain**: Lens Protocol V3 (ZKsync-based).
-- **Caching/Indexing**: Supabase (Shadow Indexer).
-- **Encryption**: Lit Protocol (integrated with Lens).
+- **Frontend**: Next.js 14 (App Router), Tailwind CSS, Lucide Icons.
+- **Protocol**: Lens Protocol V3 (ZKsync).
+- **Indexing**: Supabase (Shadow Indexer) for metadata full-text search.
+- **Gating/Encryption**: Lit Protocol.
 
-## 3. Implementation Phasing
+---
 
-1. **Foundation**: Build Database Schema & Lens Client.
-2. **Category Service**: The bridge between DB/Lens and the Landing Page.
-3. **Topic Service**: Handling publishing (Article primitive) and shadowing to DB.
-4. **UI Integration**: Converting the `ForumUI.md` mockup into React components.
-5. **Gating/Encryption**: The final layer for the Technical Section.
+## 3. The "Meta-Data First" Architecture
 
-## 4. The "Category Service" Role
+For Tier 1, every publication is an **Article** with the following standardized metadata:
 
-This service is the "Traffic Controller":
+```json
+{
+  "lens": {
+    "attributes": [
+      { "key": "category", "value": "Functions" },
+      { "key": "subcategory", "value": "Game Theory" }
+    ],
+    "tags": ["#economics", "#math"]
+  }
+}
+```
 
-- It fetches the list of Categories from Supabase.
-- It asks Lens: "Is there any new activity on these Feed addresses?"
-- It asks Lens: "Is the current user a member of Group B?"
-- It serves this data to the Home Page so the rows display correctly.
+---
+
+## 4. Proposed Layout Evolution (Ethresearch + Traditional)
+
+To solve the "weirdness" of mixing different primitives:
+
+1.  **Top Header**: Global search + Category Toggle (Ethresearch style).
+2.  **Hero Area**: The colored "Category Tiles" (Ethresearch style) for quick navigation.
+3.  **Main Body**: The "Activity Table" (Current Mockup) which dynamically updates based on the selected Category or Subcategory.
+4.  **Bottom/Sidebar**: The "Technical Vault" and "Local Embassies" are clearly marked with different UI treatments (Dark mode for Technical, Globe icons for Local) to signal they are "Different Spaces."
+
+---
+
+## 5. Implementation Roadmap
+
+1.  **Phase 1: Foundation**: Database Schema for Shadow Indexing Categories/Subcategories.
+2.  **Phase 2: Commons Service**: Logic for publishing to the Commons Group with correct Metadata.
+3.  **Phase 3: Vault Service**: Token-gating and Encryption logic for the Technical Group.
+4.  **Phase 4: Embassy Service**: Directory logic to list and link separate Language Groups.
+5.  **Phase 5: Unified UI**: The Ethresearch-style filtering interface.
