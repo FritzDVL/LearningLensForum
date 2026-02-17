@@ -6,7 +6,6 @@ CREATE TABLE IF NOT EXISTS root_categories (
     id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
     name TEXT NOT NULL,
     description TEXT,
-    lens_group_address TEXT UNIQUE NOT NULL,
     is_gated BOOLEAN DEFAULT FALSE,
     is_encrypted BOOLEAN DEFAULT FALSE,
     display_order INTEGER DEFAULT 0,
