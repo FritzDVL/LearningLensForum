@@ -15,7 +15,7 @@ export const PublicationService = {
    * Constructs the metadata for a Lens V3 Publication.
    * This follow the Lens Metadata Standard (TextOnlyMetadataV3).
    */
-  createPublicationMetadata(title: string, content: string, authorAddress: string) {
+  createPublicationMetadata(title: string, content: string) {
     return {
       version: "3.0.0",
       metadata_id: crypto.randomUUID(),
@@ -39,44 +39,9 @@ export const PublicationService = {
    * Broadcasts a post to the Lens API.
    * Note: In a real app, this requires the user to have a valid Session.
    */
-  async broadcastPost(feedAddress: string, metadataUri: string, sessionClient: any) {
+  async broadcastPost(feedAddress: string, metadataUri: string) {
     console.log(`Broadcasting to Lens Feed: ${feedAddress} from App: ${LENS_APP_ID}`);
     
-    // This is a conceptual GraphQL mutation for Lens V3
-    const mutation = `
-      mutation Post($request: PostRequest!) {
-        post(request: $request) {
-          ... on SponsoredTransactionRequest {
-            hash
-            typedData {
-              id
-              expiresAt
-              typedData {
-                types {
-                  Post {
-                    name
-                    type
-                  }
-                }
-                domain {
-                  name
-                  chainId
-                  version
-                  verifyingContract
-                }
-                value {
-                  nonce
-                  deadline
-                  metadataUri
-                  feed
-                }
-              }
-            }
-          }
-        }
-      }
-    `;
-
     // In a real implementation with the SDK:
     // const result = await post(sessionClient, {
     //   feed: feedAddress,
@@ -96,7 +61,7 @@ export const PublicationService = {
    * Once the blockchain confirms the post, we sync it to Supabase immediately
    * so other users don't have to wait for the indexer.
    */
-  async syncPostToLocalCache(topicData: any) {
+  async syncPostToLocalCache(topicData: Record<string, unknown>) {
     const { data, error } = await supabase
       .from("topics")
       .insert([topicData])
