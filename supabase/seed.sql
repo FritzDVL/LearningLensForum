@@ -62,27 +62,27 @@ BEGIN
     -- 4. Create Sub-Categories (Functions)
     INSERT INTO sub_categories (root_category_id, name, lens_feed_address) VALUES 
     (levels_id, 'Economic Game Theory', '0x51336141C44838c5657EAA3004dE8f92E23597C1'),
-    (levels_id, 'Function Ideas', '0x3333000200000000000000000000000000003002'),
-    (levels_id, 'Hunting', '0x3333000300000000000000000000000000003003'),
-    (levels_id, 'Property', '0x3333000400000000000000000000000000003004'),
-    (levels_id, 'Parenting', '0x3333000500000000000000000000000000003005'),
-    (levels_id, 'Governance', '0x3333000600000000000000000000000000003006'),
-    (levels_id, 'Organizations', '0x3333000700000000000000000000000000003007'),
-    (levels_id, 'Curation', '0x3333000800000000000000000000000000003008'),
-    (levels_id, 'Farming', '0x3333000900000000000000000000000000003009'),
-    (levels_id, 'Portal', '0x3333001000000000000000000000000000003010'),
-    (levels_id, 'Communication', '0x3333001100000000000000000000000000003011');
+    (levels_id, 'Function Ideas', '0xd5487eA18e9049e1977EA6Ef2dba890B1Bf511a5'),
+    (levels_id, 'Hunting', '0xd380F727681091B11080dA6244A79f928408F37C'),
+    (levels_id, 'Property', '0x69c64cC29f6845Ab0bFD113E73a3b5cA4288DE4d'),
+    (levels_id, 'Parenting', '0x8b83c64265b71A3745A744E83F39Ee8D353496f0'),
+    (levels_id, 'Governance', '0x9929116d505EAC9788A9CD66764d347f135479FE'),
+    (levels_id, 'Organizations', '0xd6555f772f4307c200dedAb0549900dA7E244C82'),
+    (levels_id, 'Curation', '0x408dab722a3774215a43BF9dc66d8A3524B0Aff9'),
+    (levels_id, 'Farming', '0xb7140FB035cD96AA44F2273C65F02d4bAACE2f48'),
+    (levels_id, 'Portal', '0xeDa10585df116b9F8D854B8fb05A933c9daAFB8C'),
+    (levels_id, 'Communication', '0xB4949Ffb24C1Ea6b26442F3b6962CD697E1d0561');
 
     -- 5. Create Sub-Categories (Others)
     INSERT INTO sub_categories (root_category_id, name, lens_feed_address) VALUES 
-    (other_id, 'Meta-discussion', '0x5555000100000000000000000000000000005001'),
-    (other_id, 'Politics & Society', '0x5555000200000000000000000000000000005002'),
-    (other_id, 'Economics', '0x5555000300000000000000000000000000005003'),
-    (other_id, 'Cryptocurrencies & Web3', '0x5555000400000000000000000000000000005004'),
-    (other_id, 'Off-topic', '0x5555000500000000000000000000000000005005');
+    (other_id, 'Meta-discussion', '0x2aBFcf84cc82C4A3bBF0493Ab5468992812fC90c'),
+    (other_id, 'Politics & Society', '0x8c23479Fb235630C5B32cE6a6308d922d4ab6ca4'),
+    (other_id, 'Economics', '0x9Bc308a2722Dce24Fe3F86bC095b41D417BB83cD'),
+    (other_id, 'Cryptocurrencies & Web3', '0xd564Aaf85158c3D494f7efA2f7F3aD85f5BBBf01'),
+    (other_id, 'Off-topic', '0x0E3e5206B0dF562F460CcF37D9Cb359704C6eB08');
 
-    -- 6. Create Sub-Categories (Local)
-    INSERT INTO sub_categories (root_category_id, name, lens_feed_address) VALUES 
+    -- 6. Create Sub-Categories (Local) - These are sovereign LENS GROUPS
+    INSERT INTO sub_categories (root_category_id, name, lens_group_address) VALUES 
     (local_id, 'العربية (Arabic)', '0x6666000100000000000000000000000000006001'),
     (local_id, 'Español (Spanish)', '0x6666000200000000000000000000000000006002'),
     (local_id, '中文 (Chinese)', '0x6666000300000000000000000000000000006003');

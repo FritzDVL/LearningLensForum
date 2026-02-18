@@ -10,7 +10,8 @@ import {
   AlertCircle,
   Loader2,
   Lock,
-  Plus
+  Plus,
+  Users2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -18,7 +19,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ForumService } from "@/lib/services/forum";
 
 export default function LandingPage() {
-  const [hierarchy, setHierarchy] = useState<{ id: string, name: string, description: string, is_gated?: boolean, sub_categories: { id: string, name: string, lens_feed_address: string, topics_count?: number }[] }[]>([]);
+  const [hierarchy, setHierarchy] = useState<{ id: string, name: string, description: string, is_gated?: boolean, sub_categories: { id: string, name: string, lens_feed_address?: string, lens_group_address?: string, topics_count?: number }[] }[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
@@ -124,16 +125,29 @@ export default function LandingPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {category.sub_categories?.map((sub: { id: string, name: string, lens_feed_address: string, topics_count?: number }) => (
+                    {category.sub_categories?.map((sub: { id: string, name: string, lens_feed_address?: string, lens_group_address?: string, topics_count?: number }) => (
                       <TableRow key={sub.id} className="hover:bg-slate-50/50 transition-colors group cursor-pointer border-slate-50">
                         <TableCell className="px-6 py-6">
                           <Link href={`/feed/${sub.id}`} className="flex items-center gap-4">
                             <div className="p-2 bg-slate-50 rounded-lg group-hover:bg-blue-50 transition-colors">
-                              {category.is_gated ? <ShieldCheck className="w-5 h-5 text-amber-500" /> : <MessageSquare className="w-5 h-5 text-slate-400 group-hover:text-blue-500" />}
+                              {category.is_gated ? (
+                                <ShieldCheck className="w-5 h-5 text-amber-500" />
+                              ) : sub.lens_group_address ? (
+                                <Users2 className="w-5 h-5 text-indigo-500" />
+                              ) : (
+                                <MessageSquare className="w-5 h-5 text-slate-400 group-hover:text-blue-500" />
+                              )}
                             </div>
                             <div>
-                              <span className="font-black text-slate-900 group-hover:text-blue-600 block transition-colors tracking-tight text-lg">{sub.name}</span>
-                              <span className="text-xs text-slate-400 font-medium">Community discussion and research</span>
+                              <div className="flex items-center gap-2">
+                                <span className="font-black text-slate-900 group-hover:text-blue-600 block transition-colors tracking-tight text-lg">{sub.name}</span>
+                                {sub.lens_group_address && (
+                                  <Badge className="bg-indigo-50 text-indigo-600 border-indigo-100 hover:bg-indigo-50 text-[8px] h-3.5 px-1 font-black">GROUP</Badge>
+                                )}
+                              </div>
+                              <span className="text-xs text-slate-400 font-medium">
+                                {sub.lens_group_address ? "Sovereign embassy with local moderators" : "Community discussion and research"}
+                              </span>
                             </div>
                           </Link>
                         </TableCell>
@@ -141,9 +155,14 @@ export default function LandingPage() {
                           <span className="font-black text-slate-800 text-lg">{sub.topics_count || 0}</span>
                         </TableCell>
                         <TableCell className="px-6 py-6 text-right">
-                          <code className="text-[10px] bg-slate-100 px-2 py-1.5 rounded-md text-slate-500 font-mono ring-1 ring-slate-200/50">
-                            {sub.lens_feed_address}
-                          </code>
+                          <div className="flex flex-col items-end">
+                            <span className="text-[9px] font-black text-slate-300 uppercase tracking-widest mb-1">
+                              {sub.lens_group_address ? "Lens Group ID" : "Lens Feed ID"}
+                            </span>
+                            <code className="text-[10px] bg-slate-100 px-2 py-1.5 rounded-md text-slate-500 font-mono ring-1 ring-slate-200/50">
+                              {sub.lens_group_address || sub.lens_feed_address}
+                            </code>
+                          </div>
                         </TableCell>
                       </TableRow>
                     ))}
