@@ -1,16 +1,38 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
-import { Share, Bookmark, Flag, Reply, Zap, Heart, Link as LinkIcon, MoreHorizontal, ChevronDown, ChevronUp, Bell, Loader2, AlertCircle, ArrowLeft } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Reply, Zap, Heart, Link as LinkIcon, ChevronDown, ChevronUp, Bell, Loader2, AlertCircle, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ForumService } from "@/lib/services/forum";
 
-export default function PostPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id: topicIdOrSlug } = use(params);
-  const [topic, setTopic] = useState<any>(null);
+interface TopicReply {
+  id: string
+  author_address: string
+  created_at: string
+  content_preview?: string
+}
+
+interface Topic {
+  id: string
+  title: string
+  summary?: string
+  author_address: string
+  created_at: string
+  root_post_id: string
+  replies?: TopicReply[]
+  sub_categories?: {
+    id: string
+    name: string
+    root_categories?: { name: string }
+  }
+}
+
+export default function PostPage({ params }: { params: { id: string } }) {
+  const { id: topicIdOrSlug } = params;
+  const [topic, setTopic] = useState<Topic | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
@@ -140,8 +162,8 @@ export default function PostPage({ params }: { params: Promise<{ id: string }> }
               <div className="h-px bg-slate-100 w-full"></div>
             </div>
 
-            {topic.replies?.length > 0 ? (
-              topic.replies.map((reply: any) => (
+            {(topic.replies?.length ?? 0) > 0 ? (
+              (topic.replies ?? []).map((reply) => (
                 <section key={reply.id} className="bg-white rounded-2xl border border-slate-100 p-8 shadow-sm hover:shadow-md transition-shadow">
                   <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-3">

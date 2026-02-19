@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
+import { useEffect, useState } from "react";
 import { ChevronRight, MessageSquare, Pin, Plus, Loader2, AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -8,9 +8,26 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { ForumService } from "@/lib/services/forum";
 
-export default function FeedPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id: feedId } = use(params);
-  const [feed, setFeed] = useState<any>(null);
+interface FeedTopic {
+  id: string
+  title: string
+  slug: string
+  author_address: string
+  created_at: string
+  replies_count?: number
+  is_pinned?: boolean
+}
+
+interface Feed {
+  name: string
+  description?: string
+  topics?: FeedTopic[]
+  root_categories?: { name: string }
+}
+
+export default function FeedPage({ params }: { params: { id: string } }) {
+  const { id: feedId } = params;
+  const [feed, setFeed] = useState<Feed | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
@@ -85,8 +102,8 @@ export default function FeedPage({ params }: { params: Promise<{ id: string }> }
               </TableRow>
             </TableHeader>
             <TableBody className="divide-y divide-slate-50">
-              {feed.topics?.length > 0 ? (
-                feed.topics.map((topic: any) => (
+              {(feed.topics?.length ?? 0) > 0 ? (
+                feed.topics!.map((topic: FeedTopic) => (
                   <TableRow key={topic.id} className="hover:bg-slate-50/50 transition-colors group cursor-pointer border-slate-50">
                     <TableCell className="px-8 py-8">
                       <div className="flex gap-4 items-start">
