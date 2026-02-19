@@ -62,14 +62,14 @@ export function Toolbar() {
     {
       icon: List,
       label: 'Bullet List',
-      onClick: () => editor.commands.toggleBulletList(),
-      active: () => editor.nodes.bulletList.isActive(),
+      onClick: () => editor.commands.toggleList({ kind: 'bullet' }),
+      active: () => editor.nodes.list?.isActive({ kind: 'bullet' }) ?? false,
     },
     {
       icon: ListOrdered,
       label: 'Ordered List',
-      onClick: () => editor.commands.toggleOrderedList(),
-      active: () => editor.nodes.orderedList.isActive(),
+      onClick: () => editor.commands.toggleList({ kind: 'ordered' }),
+      active: () => editor.nodes.list?.isActive({ kind: 'ordered' }) ?? false,
     },
     {
       icon: Quote,

@@ -30,12 +30,12 @@ export function SlashMenu() {
     {
       title: 'Bullet List',
       icon: List,
-      command: () => editor?.commands.toggleBulletList(),
+      command: () => editor?.commands.toggleList({ kind: 'bullet' }),
     },
     {
       title: 'Ordered List',
       icon: ListOrdered,
-      command: () => editor?.commands.toggleOrderedList(),
+      command: () => editor?.commands.toggleList({ kind: 'ordered' }),
     },
     {
       title: 'Blockquote',

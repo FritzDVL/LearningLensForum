@@ -5,6 +5,7 @@ import { defineLink } from 'prosekit/extensions/link'
 import { defineMention } from 'prosekit/extensions/mention'
 import { definePlaceholder } from 'prosekit/extensions/placeholder'
 import { union } from 'prosekit/core'
+import { defineList } from 'prosekit/extensions/list'
 import { defineAutocomplete } from 'prosekit/extensions/autocomplete'
 
 export function defineExtension() {
@@ -13,6 +14,7 @@ export function defineExtension() {
     definePlaceholder({ placeholder: 'Press / for commands...' }),
     defineCodeBlock(),
     defineMention(),
+    defineList(),
     defineImage(),
     defineLink(),
     defineAutocomplete({
