@@ -1,51 +1,54 @@
 "use client";
 
+import { ConnectProvider } from "@/components/providers/connect-provider";
+import { lensClient } from "@/lib/lens/client";
+import { chains } from "@lens-chain/sdk/viem";
+import { LensProvider, production as lensProduction, staging as lensStaging } from "@lens-protocol/react-web";
+import { bindings } from "@lens-protocol/wagmi";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { LensProvider, LensConfig, production } from "@lens-protocol/react-web";
-import { bindings as wagmiBindings } from "@lens-protocol/wagmi";
 import { ConnectKitProvider, getDefaultConfig } from "connectkit";
-import { WagmiProvider, createConfig, http } from "wagmi";
-import { mainnet, polygon, zksync } from "wagmi/chains";
 import { ReactNode } from "react";
+import { WagmiProvider, createConfig, http } from "wagmi";
+import { Env, getCurrentEnv } from "@/lib/env";
 
 const queryClient = new QueryClient();
 
-const config = createConfig(
+const env = getCurrentEnv();
+const isMainnet = env === Env.MAINNET;
+
+const selectedChain = isMainnet ? chains.mainnet : chains.testnet;
+const selectedRpc = isMainnet
+  ? http("https://rpc.lens.xyz")
+  : http("https://rpc.testnet.lens.dev");
+
+const wagmiConfig = createConfig(
   getDefaultConfig({
-    // Your personal WalletConnect Project ID
-    walletConnectProjectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || "",
-
-    // Required App Info
-    appName: "Learning Lens Forum",
-
-    // Optional App Info
-    appDescription: "A decentralized forum built on Lens Protocol",
-    appUrl: "https://family.co", // your app's url
-    appIcon: "https://family.co/logo.png", // your app's icon
-
-    chains: [zksync, mainnet, polygon],
+    chains: [selectedChain],
     transports: {
-      [zksync.id]: http(),
-      [mainnet.id]: http(),
-      [polygon.id]: http(),
+      [selectedChain.id]: selectedRpc,
     },
-  })
+    walletConnectProjectId: process.env.NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID || "",
+    appName: "LearningLensForum",
+    appDescription: "A decentralized forum built on Lens Protocol",
+    appUrl: "https://learninglens.forum",
+    appIcon: "https://learninglens.forum/logo.png",
+  }),
 );
 
-const lensConfig: LensConfig = {
-  bindings: wagmiBindings(config),
-  environment: production,
+const lensConfig = {
+  bindings: bindings(wagmiConfig),
+  environment: isMainnet ? lensProduction : lensStaging,
 };
 
 export function Web3Provider({ children }: { children: ReactNode }) {
   return (
-    <WagmiProvider config={config}>
+    <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
-        <LensProvider config={lensConfig}>
-          <ConnectKitProvider>
-            {children}
-          </ConnectKitProvider>
-        </LensProvider>
+        <ConnectKitProvider>
+          <LensProvider config={lensConfig}>
+            <ConnectProvider>{children}</ConnectProvider>
+          </LensProvider>
+        </ConnectKitProvider>
       </QueryClientProvider>
     </WagmiProvider>
   );
